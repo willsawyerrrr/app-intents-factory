@@ -10,3 +10,4 @@ repos:
     rev: 0.58.0
     hooks:
       - id: swiftformat
+        exclude: ^app/Sources/Telemetry/

@@ -11,7 +11,7 @@ struct HelloWorldIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let greeting = "Hello, \(name)!"
+        let greeting = try await traced { "Hello, \(name)!" }
         return .result(value: greeting, dialog: "\(greeting)")
     }
 }
