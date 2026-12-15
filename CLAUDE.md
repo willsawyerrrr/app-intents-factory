@@ -6,6 +6,7 @@ Conventions shared across willsawyerrrr.dev projects live in `../../CLAUDE.md`.
 
 - Native Swift App Intents only. Each new behaviour is a Swift `AppIntent` in `app/Sources/Intents/`, rebuilt with Xcode and installed on the device. No script runtimes or DSLs.
 - The Xcode project is generated from `app/project.yml` with `xcodegen`; `*.xcodeproj` and `Info.plist` are not committed.
+- Telemetry: `app/Sources/Telemetry/` is platform's Swift telemetry template, copied verbatim (namespace `app-intents-factory`, service `ios`). Every intent's `perform()` runs its work in `traced { … }`, which spans, logs the outcome and flushes before returning. See `app/README.md`.
 - Bundle ID: `dev.willsawyerrrr.app-intents-factory`.
 
 ## Build
