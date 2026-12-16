@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
 
+# A push to main never cancels an earlier run, which may be mid-apply.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pre-commit:
     runs-on: ubuntu-latest
@@ -31,10 +36,19 @@ jobs:
           -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
         working-directory: app
 
+  # The Grafana dashboard in grafana/: plans on pull requests, applies on
+  # pushes to main.
+  grafana:
+    uses: willsawyerrrr/platform/.github/workflows/terraform-grafana.yml@main
+    with:
+      workspace: app-intents-factory-grafana
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+
   ci-status:
     name: CI Status
     if: always()
-    needs: [pre-commit, build]
+    needs: [pre-commit, build, grafana]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any job failed or was cancelled

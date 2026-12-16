@@ -35,6 +35,8 @@ Every intent wraps its work in `traced` (`Sources/Intents/IntentTelemetry.swift`
 
 View in Grafana Cloud → Explore: Loki `{service_namespace="app-intents-factory"}` for logs, Tempo for traces.
 
+The **Services → app-intents-factory / ios** dashboard (request rate, errors, latency, logs and MetricKit diagnostics) lives in the repo's `grafana/`, platform's [`grafana-service`](https://github.com/willsawyerrrr/platform/blob/main/docs/terraform.md) module with `kind = "native"`. CI's `grafana` job plans it on pull requests and applies it on merge (HCP Terraform workspace `app-intents-factory-grafana`).
+
 ## Intents
 
 - `Hello World`: name in, greeting out.
