@@ -29,7 +29,7 @@ The build number is the workflow run number; the marketing version is `MARKETING
 
 ## Telemetry
 
-`Sources/Telemetry/` is a verbatim copy of platform's [Swift telemetry template](https://github.com/willsawyerrrr/platform/tree/main/templates/swift) (excluded from SwiftFormat; change it there). The app bootstraps it in `FactoryApp.init` (namespace `app-intents-factory`, service `ios`) and exports logs and traces to the telemetry relay, `https://telemetry.willsawyerrrr.dev`, which forwards them to Grafana Cloud. An empty `TelemetryEndpoint` Info.plist key disables export.
+`Sources/Telemetry/` is a verbatim copy of platform's [Swift telemetry template](https://github.com/willsawyerrrr/platform/tree/main/templates/swift) (excluded from SwiftFormat; change it there). The app bootstraps it in `FactoryApp.init` (namespace `app-intents-factory`, service `ios`) and exports logs and traces to the telemetry relay, `https://telemetry.willsawyerrrr.dev`, which forwards them to Grafana Cloud. MetricKit crash, hang, CPU, disk-write and slow-launch diagnostics arrive as log records (`event.name` `app.crash`, `app.hang`, …) with unsymbolicated stack traces, usually at the next launch. An empty `TelemetryEndpoint` Info.plist key disables export.
 
 Every intent wraps its work in `traced` (`Sources/Intents/IntentTelemetry.swift`): a span named after the intent, an `Intent succeeded` or `Intent failed` log, and a flush before returning, since intents run in the background and the process may be suspended right after. Parameter values are never logged.
 
